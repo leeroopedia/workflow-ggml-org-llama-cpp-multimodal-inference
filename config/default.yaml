@@ -1,0 +1,63 @@
+# Multimodal Inference Configuration
+# -----------------------------------
+# Configure model paths, inference parameters, and sampling settings.
+# Override any setting via CLI arguments (e.g., --model-path /path/to/model.gguf).
+
+model:
+  # Path to the GGUF language model file
+  model_path: ""
+  # HuggingFace repo ID (alternative to model_path)
+  # Example: "mys/ggml_llava-v1.5-7b"
+  hf_repo: ""
+  # Number of layers to offload to GPU (-1 = all layers)
+  n_gpu_layers: -1
+  # Use memory-mapped I/O for faster loading
+  use_mmap: true
+  use_mlock: false
+
+projector:
+  # Path to the multimodal projector (mmproj) GGUF file
+  mmproj_path: ""
+  # Offload projector computation to GPU
+  use_gpu: true
+  # CPU threads for projector
+  n_threads: 4
+  # Placeholder token for media in prompts
+  media_marker: "<__media__>"
+  # Dynamic resolution token limits (0 = use model default)
+  image_min_tokens: 0
+  image_max_tokens: 0
+  # Run warmup pass after initialization
+  warmup: true
+
+context:
+  # Context window size (tokens). Must accommodate text + media embeddings.
+  # Images may consume hundreds of tokens each. Use 4096+ for single images,
+  # 8192+ for multiple images or complex documents.
+  n_ctx: 4096
+  # Batch size for prompt processing
+  n_batch: 2048
+  # CPU threads for inference
+  n_threads: 4
+  # Enable flash attention (reduces memory, may improve speed)
+  flash_attn: false
+
+sampling:
+  # Temperature for token sampling (0.0 = greedy, higher = more random)
+  temperature: 0.1
+  # Top-k sampling (0 = disabled)
+  top_k: 40
+  # Top-p (nucleus) sampling
+  top_p: 0.95
+  # Min-p sampling threshold
+  min_p: 0.05
+  # Random seed (-1 = random)
+  seed: -1
+  # Maximum tokens to generate
+  n_predict: 512
+
+# Enable interactive multi-turn chat mode
+interactive: false
+
+# Enable verbose output from llama.cpp
+verbose: false
